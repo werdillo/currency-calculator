@@ -1,0 +1,145 @@
+
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fce7f3, #dbeafe, #e7e5ff);
+
+  &__background {
+    position: absolute;
+    inset: 0;
+
+    &-element {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      animation: pulse 2s infinite;
+
+      &--pink {
+        top: 25%;
+        left: 25%;
+        width: 24rem;
+        height: 24rem;
+        background-color: rgba(251, 207, 232, 0.3);
+      }
+
+      &--blue {
+        top: 75%;
+        right: 25%;
+        width: 20rem;
+        height: 20rem;
+        background-color: rgba(191, 219, 254, 0.3);
+        animation-delay: 1s;
+      }
+
+      &--purple {
+        bottom: 25%;
+        left: 33.33%;
+        width: 16rem;
+        height: 16rem;
+        background-color: rgba(221, 214, 254, 0.3);
+        animation-delay: 2s;
+      }
+
+      &--indigo {
+        top: 50%;
+        right: 33.33%;
+        width: 18rem;
+        height: 18rem;
+        background-color: rgba(199, 210, 254, 0.2);
+        animation-delay: 3s;
+      }
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 5px;
+    // justify-content: center;
+    min-height: 100vh;
+  }
+
+  // Tabs
+  &__tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 0.25rem;
+  }
+
+  &__tab {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #1f2937;
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    &--active {
+      color: #1f2937;
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+
+    &__background {
+      &-element {
+        &--pink {
+          width: 18rem;
+          height: 18rem;
+        }
+
+        &--blue {
+          width: 15rem;
+          height: 15rem;
+        }
+
+        &--purple {
+          width: 12rem;
+          height: 12rem;
+        }
+
+        &--indigo {
+          width: 14rem;
+          height: 14rem;
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

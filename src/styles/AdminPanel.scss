@@ -1,0 +1,305 @@
+.admin-panel {
+  // Card styles
+  &__card {
+    width: 28rem;
+    min-width: 28rem;
+    max-width: 28rem;
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  // Header section
+  &__header {
+    text-align: center;
+    padding: 1.5rem 1.5rem 0;
+
+    &-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+
+      .icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: #7c3aed;
+      }
+    }
+
+    &-subtitle {
+      color: #4b5563;
+      font-size: 0.875rem;
+    }
+  }
+
+  // Content section
+  &__content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  // Section styles
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0;
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  &__subsection-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #374151;
+    margin: 0 0 0.75rem 0;
+  }
+
+  // Input group styles
+  &__input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+  }
+
+  &__input {
+    backdrop-filter: blur(4px);
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid #d1d5db;
+    color: #1f2937;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: #6b7280;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+
+    &--small {
+      width: 8rem;
+    }
+  }
+
+  &__help-text {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  // Select styles
+  &__select {
+    backdrop-filter: blur(4px);
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid #d1d5db;
+    color: #1f2937;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 4rem;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+  }
+
+  // Pair list styles
+  &__pair-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__pair-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 1px solid #d1d5db;
+  }
+
+  &__pair-info {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    gap: 0.75rem;
+  }
+
+  &__pair-name {
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__pair-commission {
+    color: #7c3aed;
+    font-weight: 600;
+  }
+
+  // Empty state
+  &__empty {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+    font-style: italic;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // Commission controls
+  &__commission-controls {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+  }
+
+  // Button styles
+  &__button {
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    height: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+
+    &--save {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+
+      &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+      }
+
+      &.admin-panel__button--active {
+        background: linear-gradient(135deg, #10b981, #059669);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+
+        &:hover:not(:disabled) {
+          background: linear-gradient(135deg, #059669, #047857);
+          box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+      }
+    }
+
+    &--remove {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      padding: 0.5rem 0.75rem;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+
+      &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0);
+      }
+    }
+
+    .icon {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .admin-panel {
+    &__card {
+      width: calc(100vw - 1rem);
+      min-width: unset;
+      max-width: calc(100vw - 1rem);
+    }
+
+    &__commission-controls {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+    }
+
+    &__button {
+      justify-content: center;
+    }
+
+    &__content {
+      padding: 1rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-panel {
+    &__header {
+      &-title {
+        font-size: 1.25rem;
+      }
+    }
+  }
+}
